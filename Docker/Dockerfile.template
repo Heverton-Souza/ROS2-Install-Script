@@ -1,0 +1,22 @@
+# Base Ubuntu image (will be replaced by the installer)
+FROM UBUNTU_VERSION
+
+# Set an environment variable to avoid interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Update packages and install necessary dependencies (if needed)
+RUN apt-get update && apt-get install -y \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy the installation script (will be replaced)
+COPY INSTALL_SCRIPT /home/INSTALL_SCRIPT
+
+# Make the script executable
+RUN chmod +x /home/INSTALL_SCRIPT
+
+# Execute the script during the image build process
+RUN /home/INSTALL_SCRIPT
+
+# Default command when the container starts (optional)
+CMD ["/bin/bash"]
