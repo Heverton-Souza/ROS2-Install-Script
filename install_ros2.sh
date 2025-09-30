@@ -78,6 +78,7 @@ if [ "$INSTALL_TYPE" -eq 1 ]; then
     # Build and run container
     docker build -t "ros2-${DISTRO_NAME}-${FLAVOR_NAME}" -f "$DOCKERFILE" "Docker/$DISTRO_NAME"
     docker run -it "ros2-${DISTRO_NAME}-${FLAVOR_NAME}"
+    echo "DOCKER NAME: ros2-${DISTRO_NAME}-${FLAVOR_NAME}"
 
 # ==============================================
 # Direct installation
